@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+:root {
+  --background: 255 255 255;
+  --foreground: 18 18 18;
+  --muted: 113 113 122;
+  --surface: 255 255 255;
+  --surface-2: 244 244 245;
+  --surface-3: 238 238 241;
+  --border: 228 228 231;
+  --border-2: 214 214 220;
+  --brand: 225 6 0;
+  --brand-2: 255 45 45;
+  --radius: 18px;
+  --radius-sm: 14px;
+  --ring: 225 6 0;
+  --shadow-color: 0 0 0;
+  --shadow-sm: 0 1px 2px rgba(var(--shadow-color) / 0.06);
+  --shadow-md: 0 10px 30px rgba(var(--shadow-color) / 0.10);
+  color-scheme: light;
+}
+
+.dark {
+  --background: 8 8 10;
+  --foreground: 245 245 245;
+  --muted: 161 161 170;
+  --surface: 13 13 16;
+  --surface-2: 18 18 22;
+  --surface-3: 22 22 26;
+  --border: 39 39 42;
+  --border-2: 52 52 56;
+  --brand: 225 6 0;
+  --brand-2: 255 45 45;
+  --ring: 255 45 45;
+  --shadow-color: 0 0 0;
+  --shadow-sm: 0 1px 2px rgba(var(--shadow-color) / 0.30);
+  --shadow-md: 0 12px 34px rgba(var(--shadow-color) / 0.50);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: rgb(var(--background));
+  --color-foreground: rgb(var(--foreground));
+  --color-muted: rgb(var(--muted));
+  --color-surface: rgb(var(--surface));
+  --color-surface-2: rgb(var(--surface-2));
+  --color-surface-3: rgb(var(--surface-3));
+  --color-border: rgb(var(--border));
+  --color-border-2: rgb(var(--border-2));
+  --color-brand: rgb(var(--brand));
+  --color-brand-2: rgb(var(--brand-2));
+  --color-ring: rgb(var(--ring));
+  --radius-lg: var(--radius);
+  --radius-md: var(--radius-sm);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  text-rendering: geometricPrecision;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(900px 600px at 10% -10%, rgba(225, 6, 0, 0.10), transparent 60%),
+    radial-gradient(900px 600px at 100% 0%, rgba(255, 45, 45, 0.06), transparent 55%),
+    radial-gradient(900px 600px at 50% 120%, rgba(0, 0, 0, 0.05), transparent 55%);
+}
+
+::selection {
+  background: color-mix(in srgb, rgb(var(--brand)) 30%, transparent);
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--ring));
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), var(--font-sans);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .ui-hairline {
+    box-shadow: inset 0 -1px 0 rgb(var(--border));
+  }
+
+  .ui-card {
+    @apply rounded-2xl border border-border bg-surface;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .ui-card-muted {
+    @apply rounded-2xl border border-border bg-surface/70;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .ui-input {
+    @apply h-11 w-full rounded-xl border border-border bg-background/60 px-3 text-sm outline-none;
+  }
+
+  .ui-input:focus {
+    border-color: rgb(var(--border-2));
+    box-shadow: 0 0 0 4px rgba(var(--ring) / 0.18);
+  }
+
+  .ui-btn {
+    @apply inline-flex h-11 items-center justify-center rounded-full px-5 text-sm font-semibold transition;
+  }
+
+  .ui-btn-primary {
+    @apply inline-flex h-11 items-center justify-center rounded-full px-5 text-sm font-semibold transition bg-foreground text-background;
+  }
+
+  .ui-btn-primary:hover {
+    opacity: 0.92;
+  }
+
+  .ui-btn-secondary {
+    @apply inline-flex h-11 items-center justify-center rounded-full px-5 text-sm font-semibold transition border border-border bg-surface text-foreground;
+  }
+
+  .ui-btn-secondary:hover {
+    @apply bg-surface-2;
+  }
+}
+
